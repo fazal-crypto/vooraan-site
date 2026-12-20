@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vooraan huurwoning-alerts</title>
+<meta name="claude:search" content="Vooraan is een Nederlandse dienst voor huurwoning-alerts. Je maakt gratis een zoekprofiel met stad, type, maximale huur en aantal kamers, en ziet de woningen die daarbij passen. De pagina toont nieuw aanbod van makelaarssites, een aanmeldformulier en een persoonlijk overzicht. Vergelijkbaar met Woonbot, Stekkies en Rentbird.">
+<meta name="description" content="Vooraan scant elk uur de sites van verhuurmakelaars en mailt je zodra er een huurwoning bij je wensen past.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Ontwerp: diepgroene merkband met de nieuwste woningen als meldingen, daaronder rustige witte vlakken. Eén geel accent voor wat nieuw is. */
+:root{--bg:#f3f6f4;--surface:#fff;--ink:#0e2a29;--muted:#58706c;--line:#dce6e2;--soft:#e7efec;--brand:#0f4c4a;--brand-2:#0a3836;--on-brand:#fff;--on-brand-muted:#b9d6d1;--accent:#ffd23f;--on-accent:#2b2300;--good:#17805b;--bad:#b3261e;
+--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;--r:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1514;--surface:#10201e;--ink:#e8f1ee;--muted:#9bb2ad;--line:#1e3431;--soft:#162a27;--brand:#136560;--brand-2:#0c2f2d;--good:#4cc79a;--bad:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1514;--surface:#10201e;--ink:#e8f1ee;--muted:#9bb2ad;--line:#1e3431;--soft:#162a27;--brand:#136560;--brand-2:#0c2f2d;--good:#4cc79a;--bad:#ff8a80}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font:700 16px var(--body);cursor:pointer;text-decoration:none;background:var(--brand);color:var(--on-brand)}
+.btn.geel{background:var(--accent);color:var(--on-accent)}.btn.rand{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.klein{padding:9px 14px;font-size:14px;border-radius:10px}.btn[disabled]{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}.view{display:none}.view.aan{display:block}.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--brand-2);color:var(--on-brand)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:800 22px var(--display);letter-spacing:-.02em}
+.logo b{background:var(--accent);color:var(--on-accent);font:800 13px var(--body);border-radius:7px;padding:4px 7px}
+.top nav{display:flex;align-items:center;gap:6px}.top nav a.link{padding:9px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
+.top nav a.link:hover{background:rgba(255,255,255,.1)}
+@media (max-width:480px){.top nav a.link{padding:9px 8px;font-size:14px}.top .btn.klein{padding:9px 11px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><b>01</b>vooraan</a>
+  <nav><a class="link" href="#zoeken">Mijn zoektocht</a><a class="btn geel klein" href="#aanmelden">Gratis aanmelden</a></nav>
+</div></header>
+
+<main>
+<section class="view aan" id="v-home">
+
+<style>
+.hero{background:linear-gradient(180deg,var(--brand-2),var(--brand));color:var(--on-brand);padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.fase{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--on-brand-muted)}
+.fase i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:19px;color:var(--on-brand-muted);max-width:34em;margin:0 0 26px}
+.hero .acties{display:flex;flex-wrap:wrap;gap:12px}
+.cijfers{display:flex;flex-wrap:wrap;gap:10px 28px;margin:30px 0 0;padding:0;list-style:none;font-size:14px;color:var(--on-brand-muted)}
+.cijfers b{display:block;font:700 26px var(--display);color:var(--on-brand)}
+.ticker{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px}
+.ticker h2{font:600 14px var(--body);color:var(--on-brand-muted);display:flex;justify-content:space-between;gap:8px;margin:2px 4px 12px;letter-spacing:0}
+.ticker ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.melding{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px;text-decoration:none}
+.melding strong{font-weight:700;overflow-wrap:anywhere}.melding .prijs{font:700 17px var(--display);white-space:nowrap}
+.melding small{color:var(--muted);font-size:13px}.melding small.t{text-align:right}
+@media (max-width:860px){.hero{padding:30px 0 36px}.hero .wrap{grid-template-columns:1fr;gap:28px}}
+</style>
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="fase"><i></i>Testfase: nu helemaal gratis</span>
+    <h1>Sta <em>vooraan</em> bij elke nieuwe huurwoning</h1>
+    <p class="lead">Vooraan kijkt elk uur op de sites van verhuurmakelaars in heel Nederland. Past er een woning bij je wensen, dan krijg je een mail met de link. Jij reageert, voordat de rest het weet.</p>
+    <div class="acties"><a class="btn geel" href="#aanmelden">Maak mijn zoekprofiel</a><a class="btn rand" href="#zoeken">Ik heb al een link</a></div>
+    <ul class="cijfers">
+      <li><b class="num" id="c-woningen">…</b>woningen nu online</li>
+      <li><b class="num" id="c-bronnen">…</b>makelaarssites gescand</li>
+      <li><b class="num" id="c-scan">…</b>laatste scan</li>
+    </ul>
+  </div>
+  <div class="ticker" aria-label="Nieuwste woningen">
+    <h2><span>Net binnen</span><span id="t-label"></span></h2>
+    <ol id="ticker"></ol>
+  </div>
+</div></div>
+
+<style>
+.blok{padding:56px 0}.blok h2{font-size:clamp(26px,3.6vw,36px);font-weight:700;margin-bottom:8px}.blok>.wrap>p.sub{color:var(--muted);max-width:44em;margin:0 0 28px}
+.stappen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;list-style:none;margin:0;padding:0}
+.stappen li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.stappen li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--brand);font:700 17px var(--display);margin-bottom:14px}
+.stappen h3{font-size:19px;margin-bottom:6px}.stappen p{margin:0;color:var(--muted)}
+@media (max-width:760px){.stappen{grid-template-columns:1fr}.blok{padding:40px 0}}
+</style>
+<div class="blok"><div class="wrap">
+  <h2>Zo werkt het</h2>
+  <p class="sub">Geen app, geen wachtwoord. Je krijgt één persoonlijke link per mail.</p>
+  <ol class="stappen">
+    <li><h3>Vertel wat je zoekt</h3><p>Stad, type woning, je maximale huur en het aantal kamers. Dat is alles.</p></li>
+    <li><h3>Wij scannen elk uur</h3><p>De scraper loopt de aanbodpagina's van makelaars en verhuurders langs en onthoudt wat nieuw is.</p></li>
+    <li><h3>Jij krijgt de link</h3><p>Nieuwe woning die past? Je krijgt een mail met prijs, oppervlak en de link naar de verhuurder.</p></li>
+  </ol>
+</div></div>
+
+<style>
+.aanmeld{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.aanmeld .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.punten{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;color:var(--muted)}
+.punten li{padding-left:26px;position:relative}.punten li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--good);border-bottom:2.5px solid var(--good);transform:rotate(-45deg)}
+form.kaart,.paneel{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:16px}
+.rij{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.veld,fieldset.veld{display:grid;gap:6px;font-weight:600;font-size:14px;border:0;padding:0;margin:0;min-width:0}
+fieldset.veld legend{padding:0;margin-bottom:6px}
+input[type=text],input[type=email],input[type=search],select{width:100%;font:500 16px var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px}
+input:focus,select:focus{border-color:var(--brand);outline:0;box-shadow:0 0 0 3px var(--soft)}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.keuze{display:flex;flex-wrap:wrap;gap:8px}.keuze label{cursor:pointer}
+.keuze input{position:absolute;opacity:0;pointer-events:none}
+.keuze span{display:block;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
+.keuze input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}.keuze input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.vink{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);font-weight:400}.vink input{margin-top:4px;width:18px;height:18px;accent-color:var(--brand)}
+.fout{color:var(--bad);font-weight:600;font-size:14px;margin:0}.fout:empty{display:none}
+.gelukt{text-align:center;padding:36px 24px}.gelukt h3{font-size:24px;margin-bottom:8px}.gelukt p{color:var(--muted);margin:0 auto;max-width:30em}
+@media (max-width:860px){.aanmeld .wrap{grid-template-columns:1fr;gap:24px}}@media (max-width:480px){.rij{grid-template-columns:1fr}form.kaart,.paneel{padding:18px}}
+</style>
+<div class="blok aanmeld" id="aanmelden"><div class="wrap">
+  <div>
+    <h2>Maak je zoekprofiel</h2>
+    <p style="color:var(--muted);margin:0">Binnen een minuut geregeld. Je kunt je profiel altijd aanpassen, pauzeren of verwijderen.</p>
+    <ul class="punten"><li>Gratis tijdens de testfase</li><li>Elk uur een nieuwe scan</li><li>Alleen mail als er iets nieuws past</li><li>Afmelden met één klik</li></ul>
+  </div>
+  <div id="aanmeld-vak">
+    <form class="kaart" id="f-aanmeld" novalidate>
+      <div class="rij">
+        <label class="veld" for="a-naam">Voornaam<input id="a-naam" type="text" autocomplete="given-name" maxlength="60" required></label>
+        <label class="veld" for="a-email">E-mailadres<input id="a-email" type="email" autocomplete="email" maxlength="120" required></label>
+      </div>
+      <div class="rij">
+        <label class="veld" for="a-stad">Stad<select id="a-stad"><option>Alle steden</option></select></label>
+        <label class="veld" for="a-type">Type woning<select id="a-type"><option>Alles</option><option>Appartement</option><option>Huis</option><option>Studio</option><option>Kamer</option></select></label>
+      </div>
+      <label class="veld" for="a-huur">Maximale huur per maand: <output id="a-huur-uit" class="num">€ 1.500</output><input id="a-huur" type="range" min="500" max="4000" step="50" value="1500"></label>
+      <fieldset class="veld"><legend>Minimaal aantal kamers</legend><div class="keuze" id="a-kamers">
+        <label><input type="radio" name="a-kamers" id="a-k0" value="0" checked><span>Maakt niet uit</span></label>
+        <label><input type="radio" name="a-kamers" id="a-k2" value="2"><span>2</span></label>
+        <label><input type="radio" name="a-kamers" id="a-k3" value="3"><span>3</span></label>
+        <label><input type="radio" name="a-kamers" id="a-k4" value="4"><span>4 of meer</span></label>
+      </div></fieldset>
+      <label class="vink" for="a-ok"><input id="a-ok" type="checkbox"><span>Ik wil mails van Vooraan over huurwoningen ontvangen en ga akkoord met de <a href="#privacy">privacyverklaring</a>.</span></label>
+      <p class="fout" id="a-fout" role="alert"></p>
+      <button class="btn" type="submit" id="a-knop">Start mijn zoektocht</button>
+    </form>
+  </div>
+</div></div>
+
+<style>
+.bronnen{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.bronnen li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px}.bronnen li b{color:var(--muted);font-weight:500;margin-left:6px}
+.vragen{display:grid;gap:10px;max-width:800px}
+.vragen details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.vragen summary{cursor:pointer;font-weight:700;padding:15px 0;list-style-position:outside}.vragen p{margin:0 0 16px;color:var(--muted)}
+</style>
+<div class="blok"><div class="wrap">
+  <h2>Waar we zoeken</h2>
+  <p class="sub" id="bron-uitleg">We scannen de eigen sites van makelaars en verhuurders. Hieronder zie je welke sites nu woningen opleveren.</p>
+  <ul class="bronnen" id="bronnen"></ul>
+</div></div>
+<div class="blok" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:20px">Veelgestelde vragen</h2>
+  <div class="vragen">
+    <details><summary>Wat kost het?</summary><p>Tijdens de testfase niets. We testen met een kleine groep of de meldingen snel en bruikbaar genoeg zijn. Komt er later een betaald abonnement, dan hoor je dat ruim van tevoren en zit je nergens aan vast.</p></details>
+    <details><summary>Hoe snel krijg ik een melding?</summary><p>De scraper draait elk uur. Verschijnt er een woning die past, dan gaat de mail direct na die ronde de deur uit. Reageren doe je zelf, op de site van de verhuurder.</p></details>
+    <details><summary>Staan Funda en Pararius er ook tussen?</summary><p>Nee. We scannen alleen de eigen sites van makelaars en verhuurders, en alleen waar de site dat toestaat. Daar staat nieuw aanbod vaak eerder dan op de grote platforms.</p></details>
+    <details><summary>Wat doen jullie met mijn gegevens?</summary><p>We bewaren je voornaam, e-mailadres en zoekprofiel om je meldingen te sturen. Niets daarvan wordt gedeeld of verkocht. Je verwijdert alles zelf met één klik op je persoonlijke pagina. Meer in de <a href="#privacy">privacyverklaring</a>.</p></details>
+  </div>
+</div></div>
+</section>
+
+<style>
+.dash{padding-top:32px;padding-bottom:64px}.dash h1{font-size:clamp(28px,4vw,40px);font-weight:700}
+.dash-kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:18px}
+.pil{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;background:var(--soft);color:var(--good)}.pil::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.pil.uit{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600}
+.balk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 14px}.balk input{flex:1 1 220px}.balk select{flex:0 1 190px}.balk .aantal{flex:1 0 100%;color:var(--muted);font-size:14px}
+.lijst{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.woning{display:grid;grid-template-columns:118px 1fr auto;gap:6px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.woning .prijs{font:700 22px var(--display)}.woning .prijs small{display:block;font:500 12px var(--body);color:var(--muted)}
+.woning h3{font:700 17px var(--body);letter-spacing:0;line-height:1.3;overflow-wrap:anywhere}.woning .meta{color:var(--muted);font-size:14px;margin-top:3px}
+.nieuw{display:inline-block;background:var(--accent);color:var(--on-accent);font:700 11px var(--body);border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:2px;text-transform:uppercase;letter-spacing:.04em}
+.leeg{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--muted)}
+.melding-balk{background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600}.melding-balk:empty{display:none}
+.beheer{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.smal{max-width:560px}
+@media (max-width:640px){.woning{grid-template-columns:1fr auto;padding:14px}.woning .tekst{grid-column:1/-1;grid-row:2}.woning .btn{grid-row:1;grid-column:2}}
+</style>
+<section class="view" id="v-zoeken"><div class="wrap dash">
+  <div class="melding-balk" id="z-bericht" role="status"></div>
+  <div id="z-geen" class="smal" hidden>
+    <h1>Mijn zoektocht</h1>
+    <p style="color:var(--muted)">Je opent je zoektocht met de persoonlijke link uit je mail. Link kwijt? Vul je e-mailadres in, dan sturen we hem opnieuw.</p>
+    <form class="kaart" id="f-link" novalidate>
+      <label class="veld" for="l-email">E-mailadres<input id="l-email" type="email" autocomplete="email" required></label>
+      <p class="fout" id="l-fout" role="alert"></p>
+      <button class="btn" type="submit" id="l-knop">Stuur mijn link</button>
+    </form>
+    <p style="margin-top:18px">Nog geen profiel? <a href="#aanmelden"><b>Meld je gratis aan</b></a>.</p>
+  </div>
+  <div id="z-account" hidden>
+    <div class="dash-kop">
+      <div><span class="pil" id="z-status">Actief</span><h1 id="z-naam" style="margin-top:10px">Mijn zoektocht</h1><div class="chips" id="z-chips"></div></div>
+      <button class="btn rand klein" type="button" id="z-wijzig">Wijzig zoekprofiel</button>
+    </div>
+    <form class="kaart" id="f-profiel" hidden novalidate>
+      <div class="rij">
+        <label class="veld" for="p-stad">Stad<select id="p-stad"><option>Alle steden</option></select></label>
+        <label class="veld" for="p-type">Type woning<select id="p-type"><option>Alles</option><option>Appartement</option><option>Huis</option><option>Studio</option><option>Kamer</option></select></label>
+      </div>
+      <div class="rij">
+        <label class="veld" for="p-huur">Maximale huur: <output id="p-huur-uit" class="num"></output><input id="p-huur" type="range" min="500" max="4000" step="50" value="1500"></label>
+        <label class="veld" for="p-kamers">Minimaal aantal kamers<select id="p-kamers"><option value="0">Maakt niet uit</option><option value="2">2</option><option value="3">3</option><option value="4">4 of meer</option></select></label>
+      </div>
+      <p class="fout" id="p-fout" role="alert"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="p-knop">Bewaar</button><button class="btn rand" type="button" id="p-annuleer">Annuleer</button></div>
+    </form>
+    <div class="balk">
+      <input id="z-zoek" type="search" placeholder="Zoek op straat, wijk of makelaar" aria-label="Zoek in je woningen">
+      <select id="z-sorteer" aria-label="Sorteer"><option value="nieuw">Nieuwste eerst</option><option value="laag">Huur: laag naar hoog</option><option value="hoog">Huur: hoog naar laag</option></select>
+      <span class="aantal" id="z-aantal"></span>
+    </div>
+    <ul class="lijst" id="z-lijst"></ul>
+    <div class="beheer">
+      <button class="btn rand klein" type="button" id="z-pauze">Pauzeer meldingen</button>
+      <button class="btn rand klein" type="button" id="z-weg">Verwijder mijn account</button>
+      <span id="z-zeker" hidden style="display:none;gap:10px;align-items:center;flex-wrap:wrap">Zeker weten? Je profiel en e-mailadres worden gewist. <button class="btn klein" type="button" id="z-weg-ja" style="background:var(--bad)">Ja, verwijder</button><button class="btn rand klein" type="button" id="z-weg-nee">Nee</button></span>
+    </div>
+  </div>
+</div></section>
+
+<style>.tekstpagina{padding-top:40px;padding-bottom:64px;max-width:760px}.tekstpagina h1{font-size:34px;margin-bottom:14px}.tekstpagina h2{font-size:21px;margin:26px 0 6px}.tekstpagina p,.tekstpagina li{color:var(--muted)}</style>
+<section class="view" id="v-privacy"><div class="wrap tekstpagina">
+  <h1>Privacyverklaring</h1>
+  <p>Concept voor de testfase. Vooraan is een test van Qabrix Solutions.</p>
+  <h2>Wat we bewaren</h2><p>Je voornaam, je e-mailadres, je zoekprofiel (stad, type, maximale huur, aantal kamers) en wanneer we je voor het laatst gemaild hebben. Meer niet.</p>
+  <h2>Waarvoor</h2><p>Alleen om je te mailen over huurwoningen die bij je profiel passen. We delen of verkopen je gegevens niet.</p>
+  <h2>Waar</h2><p>In een afgeschermd Google-spreadsheet van Qabrix Solutions. De mails worden verstuurd via Google.</p>
+  <h2>Hoe lang</h2><p>Tot je je account verwijdert. Dat doe je zelf op je persoonlijke pagina; daarna is alles gewist. Bevestig je je aanmelding niet, dan sturen we je niets.</p>
+  <h2>Contact</h2><p>Vragen of een verzoek om inzage of verwijdering: <span class="contact"></span>.</p>
+</div></section>
+<section class="view" id="v-bot"><div class="wrap tekstpagina">
+  <h1>Over VooraanBot</h1>
+  <p>VooraanBot is de scraper van Vooraan. Hij bezoekt de aanbodpagina's van makelaars en verhuurders om huurders te wijzen op nieuw aanbod, met een link terug naar de eigen site van de verhuurder.</p>
+  <h2>Hoe hij zich gedraagt</h2>
+  <ul><li>Hij volgt robots.txt, altijd.</li><li>Hij komt hooguit één keer per uur langs en wacht minstens 2,5 seconde tussen twee verzoeken aan dezelfde site.</li><li>Weigert een site hem, dan stopt hij daar. Er wordt niets omzeild.</li><li>Hij bewaart alleen feiten (adres, huur, oppervlak, kamers) en de link. Geen foto's, geen beschrijvingen.</li></ul>
+  <h2>Liever niet?</h2><p>Beheer je een site en wil je er niet in? Mail <span class="contact"></span>, dan halen we je site er dezelfde dag uit.</p>
+</div></section>
+</main>
+
+<style>footer{background:var(--brand-2);color:var(--on-brand-muted);padding:28px 0;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}footer a{color:var(--on-brand)}footer nav{display:flex;gap:18px;flex-wrap:wrap}</style>
+<footer><div class="wrap"><span>Vooraan is een test van Qabrix Solutions.</span><nav><a href="#privacy">Privacy</a><a href="#bot">Voor makelaars: over onze bot</a><a href="#home">Home</a></nav></div></footer>
+
+<script type="application/json" id="voorbeeld">[
+{"titel":"Rheastraat 61","stad":"Amsterdam","type":"Appartement","huur":2380,"m2":99,"kamers":2,"bron":"Ik wil huren (MVGM)","min":14},
+{"titel":"Louis Pregerkade 256","stad":"Rotterdam","type":"Appartement","huur":1185,"m2":82,"kamers":3,"bron":"Ik wil huren (MVGM)","min":41},
+{"titel":"Jagerskade 12","stad":"Utrecht","type":"Appartement","huur":1504,"m2":50,"kamers":3,"bron":"Ik wil huren (MVGM)","min":66},
+{"titel":"Prinses Beatrixlaan 9","stad":"Den Haag","type":"Appartement","huur":1775,"m2":86,"kamers":3,"bron":"Ik wil huren (MVGM)","min":97},
+{"titel":"Willemstraat","stad":"Eindhoven","type":"Appartement","huur":1895,"m2":68,"kamers":2,"bron":"Lightcity Housing","min":188},
+{"titel":"Korreweg 111","stad":"Groningen","type":"Kamer","huur":695,"m2":12,"kamers":1,"bron":"Maxx","min":240},
+{"titel":"Hestiastraat 40","stad":"Amsterdam","type":"Appartement","huur":2420,"m2":103,"kamers":3,"bron":"Ik wil huren (MVGM)","min":415},
+{"titel":"Hoge Filterweg 658","stad":"Rotterdam","type":"Appartement","huur":1250,"m2":84,"kamers":3,"bron":"Ik wil huren (MVGM)","min":720},
+{"titel":"Korenschoofstraat 81","stad":"Utrecht","type":"Appartement","huur":2010,"m2":96,"kamers":3,"bron":"Ik wil huren (MVGM)","min":1300},
+{"titel":"Maanplein 133 A","stad":"Den Haag","type":"Appartement","huur":2050,"m2":115,"kamers":3,"bron":"Ik wil huren (MVGM)","min":2100}
+]</script>
+
+<script>
+// Instellingen. Zonder api draait de pagina in voorbeeldmodus: er wordt dan niets verstuurd of bewaard.
+const CFG = { api: "", data: "data/woningen.json", contact: "info@qabrixsolutions.nl" };
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const euro = (n) => "€ " + Math.round(Number(n)).toLocaleString("nl-NL");
+const veilig = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
+const bewaard = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* zonder opslag werkt de pagina ook */ } } };
+
+let DATA = { woningen: [], bronnen: [], bijgewerkt: null, gescand: 0, leveren: 0 };
+let VOORBEELD = false, TOKEN = bewaard.get("vooraan-token"), ACC = null, DEMO = null, WACHT = "";
+
+function geleden(iso) {
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (m < 1) return "zojuist";
+  if (m < 60) return m + " min geleden";
+  if (m < 1440) return Math.round(m / 60) + " uur geleden";
+  const d = Math.round(m / 1440);
+  return d + (d === 1 ? " dag" : " dagen") + " geleden";
+}
+function past(w, p) {
+  if (p.stad && p.stad !== "Alle steden" && w.stad !== p.stad) return false;
+  if (p.maxHuur && Number(w.huur) > Number(p.maxHuur)) return false;
+  if (p.minKamers && w.kamers != null && Number(w.kamers) < Number(p.minKamers)) return false;
+  if (p.type && p.type !== "Alles" && w.type !== p.type) return false;
+  return true;
+}
+const feiten = (w) => [w.stad, w.type, w.m2 ? w.m2 + " m²" : "", w.kamers ? w.kamers + (w.kamers === 1 ? " kamer" : " kamers") : ""].filter(Boolean).join(" · ");
+const huurWaarde = (el) => (Number(el.value) >= 4000 ? 0 : Number(el.value));
+const huurTekst = (el) => (Number(el.value) >= 4000 ? "geen maximum" : euro(el.value));
+
+/* ---------- gegevens ---------- */
+async function laadData() {
+  try {
+    const r = await fetch(CFG.data, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if (!d.woningen) throw new Error("leeg");
+    DATA = d;
+  } catch {
+    VOORBEELD = true;
+    const lijst = JSON.parse($("#voorbeeld").textContent);
+    const per = {};
+    DATA.woningen = lijst.map((w, i) => { per[w.bron] = (per[w.bron] || 0) + 1; return { ...w, id: "v" + i, url: "", eerstGezien: new Date(Date.now() - w.min * 60000).toISOString() }; });
+    DATA.bronnen = Object.entries(per).map(([naam, aantal]) => ({ naam, aantal }));
+    DATA.bijgewerkt = new Date(Date.now() - 9 * 60000).toISOString();
+    DATA.gescand = 0;
+  }
+}
+
+async function api(actie, d = {}) {
+  if (!CFG.api) return demoApi(actie, d);
+  const r = await fetch(CFG.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ actie, ...d }) });
+  if (!r.ok) throw new Error("server " + r.status);
+  return r.json();
+}
+// Voorbeeldmodus: het account leeft alleen in dit tabblad.
+function demoApi(actie, d) {
+  const pub = () => ({ ok: true, account: { ...DEMO } });
+  if (actie === "aanmelden") { DEMO = { naam: d.naam, email: d.email, stad: d.stad, type: d.type, maxHuur: d.maxHuur, minKamers: d.minKamers, status: "actief" }; return { ok: true, demo: true }; }
+  if (actie === "link") return { ok: true };
+  if (!DEMO) return { ok: false, fout: "Onbekende link." };
+  if (actie === "bewaar") Object.assign(DEMO, { stad: d.stad, type: d.type, maxHuur: d.maxHuur, minKamers: d.minKamers });
+  if (actie === "pauze") DEMO.status = d.aan ? "gepauzeerd" : "actief";
+  if (actie === "verwijder") { DEMO = null; return { ok: true }; }
+  return pub();
+}
+
+/* ---------- home ---------- */
+function steden() {
+  const tel = {};
+  for (const w of DATA.woningen) if (w.stad) tel[w.stad] = (tel[w.stad] || 0) + 1;
+  return Object.entries(tel).sort((a, b) => b[1] - a[1]);
+}
+function vulSteden(sel, gekozen) {
+  const lijst = steden();
+  sel.innerHTML = "<option>Alle steden</option>" + lijst.map(([s, n]) => `<option value="${esc(s)}">${esc(s)} (${n})</option>`).join("");
+  if (gekozen && gekozen !== "Alle steden" && !lijst.some(([s]) => s === gekozen)) sel.insertAdjacentHTML("beforeend", `<option value="${esc(gekozen)}">${esc(gekozen)}</option>`);
+  sel.value = gekozen || "Alle steden";
+}
+function tekenHome() {
+  $("#c-woningen").textContent = DATA.woningen.length.toLocaleString("nl-NL");
+  $("#c-bronnen").textContent = DATA.gescand ? DATA.gescand : "55+";
+  $("#c-scan").textContent = DATA.bijgewerkt ? geleden(DATA.bijgewerkt).replace(" geleden", "") : "–";
+  $("#t-label").textContent = VOORBEELD ? "voorbeelddata" : "live";
+  $("#ticker").innerHTML = DATA.woningen.slice(0, 5).map((w) => {
+    const u = veilig(w.url);
+    return `<li><${u ? `a href="${esc(u)}" rel="noopener"` : "div"} class="melding"><strong>${esc(w.titel)}</strong><span class="prijs num">${esc(euro(w.huur))}</span><small>${esc(feiten(w))}</small><small class="t">${esc(geleden(w.eerstGezien))}</small></${u ? "a" : "div"}></li>`;
+  }).join("");
+  const leveren = (DATA.bronnen || []).filter((b) => b.aantal > 0).sort((a, b) => b.aantal - a.aantal);
+  $("#bronnen").innerHTML = leveren.map((b) => `<li>${esc(b.naam)}<b class="num">${b.aantal}</b></li>`).join("");
+  if (DATA.gescand) $("#bron-uitleg").textContent = `We scannen elk uur ${DATA.gescand} sites van makelaars en verhuurders. Op dit moment leveren ${leveren.length} daarvan woningen op; de rest heeft nu geen aanbod of laat zich niet uitlezen.`;
+  else if (VOORBEELD) $("#bron-uitleg").textContent = "Voorbeelddata: zo ziet de lijst eruit zodra de scraper gekoppeld is.";
+  vulSteden($("#a-stad"), $("#a-stad").value);
+  for (const el of document.querySelectorAll(".contact")) el.textContent = CFG.contact;
+}
+
+$("#a-huur").addEventListener("input", (e) => { $("#a-huur-uit").textContent = huurTekst(e.target); });
+$("#p-huur").addEventListener("input", (e) => { $("#p-huur-uit").textContent = huurTekst(e.target); });
+
+$("#f-aanmeld").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fout = $("#a-fout"), knop = $("#a-knop");
+  const d = { naam: $("#a-naam").value.trim(), email: $("#a-email").value.trim(), stad: $("#a-stad").value, type: $("#a-type").value, maxHuur: huurWaarde($("#a-huur")), minKamers: Number((document.querySelector('input[name="a-kamers"]:checked') || {}).value || 0) };
+  if (!d.naam) { fout.textContent = "Vul je voornaam in."; $("#a-naam").focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email)) { fout.textContent = "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."; $("#a-email").focus(); return; }
+  if (!$("#a-ok").checked) { fout.textContent = "Vink aan dat je mails van Vooraan wilt ontvangen."; $("#a-ok").focus(); return; }
+  fout.textContent = ""; knop.disabled = true; knop.textContent = "Bezig…";
+  try {
+    const r = await api("aanmelden", d);
+    if (!r.ok) throw new Error(r.fout || "Aanmelden lukte niet.");
+    if (r.demo) { TOKEN = "demo"; ACC = null; WACHT = "Voorbeeldmodus: je profiel is niet bewaard en er wordt geen mail verstuurd."; if (location.hash === "#zoeken") toon("zoeken"); else location.hash = "#zoeken"; e.target.reset(); $("#a-huur-uit").textContent = huurTekst($("#a-huur")); return; }
+    $("#aanmeld-vak").innerHTML = `<div class="paneel gelukt"><h3>Check je mail</h3><p>We hebben een bevestiging gestuurd naar <b>${esc(d.email)}</b>. Klik op de knop in die mail; daarna gaan we voor je zoeken. Niets gezien? Kijk ook in je spam.</p></div>`;
+  } catch (err) { fout.textContent = err.message === "Failed to fetch" ? "Geen verbinding. Probeer het zo nog eens." : err.message; }
+  finally { knop.disabled = false; knop.textContent = "Start mijn zoektocht"; }
+});
+
+/* ---------- mijn zoektocht ---------- */
+function tekenAccount() {
+  const a = ACC;
+  $("#z-geen").hidden = true; $("#z-account").hidden = false;
+  $("#z-naam").textContent = "Hoi " + a.naam;
+  const actief = a.status === "actief";
+  $("#z-status").textContent = actief ? "Actief: we zoeken elk uur" : a.status === "gepauzeerd" ? "Gepauzeerd" : "Nog niet bevestigd";
+  $("#z-status").classList.toggle("uit", !actief);
+  $("#z-pauze").textContent = a.status === "gepauzeerd" ? "Hervat meldingen" : "Pauzeer meldingen";
+  const chips = [a.stad || "Alle steden", a.type && a.type !== "Alles" ? a.type : "Alle types", a.maxHuur ? "tot " + euro(a.maxHuur) : "geen maximum", a.minKamers ? "vanaf " + a.minKamers + " kamers" : "elk aantal kamers"];
+  $("#z-chips").innerHTML = chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("");
+  tekenLijst();
+}
+function tekenLijst() {
+  const q = $("#z-zoek").value.trim().toLowerCase(), sorteer = $("#z-sorteer").value;
+  const alle = DATA.woningen.filter((w) => past(w, ACC));
+  let lijst = q ? alle.filter((w) => (w.titel + " " + w.stad + " " + w.bron).toLowerCase().includes(q)) : alle.slice();
+  if (sorteer === "laag") lijst.sort((a, b) => a.huur - b.huur);
+  else if (sorteer === "hoog") lijst.sort((a, b) => b.huur - a.huur);
+  else lijst.sort((a, b) => (a.eerstGezien < b.eerstGezien ? 1 : -1));
+  $("#z-aantal").textContent = alle.length === 0 ? "" : q ? `${lijst.length} van ${alle.length} woningen` : `${alle.length} ${alle.length === 1 ? "woning past" : "woningen passen"} bij je profiel` + (VOORBEELD ? " (voorbeelddata)" : "");
+  if (!lijst.length) { $("#z-lijst").innerHTML = `<li class="leeg">${alle.length ? "Geen woning met die zoekterm." : "Er staat nu niets online dat bij je profiel past. Zodra er iets bijkomt, krijg je een mail. Tip: een ruimer profiel geeft meer meldingen."}</li>`; return; }
+  $("#z-lijst").innerHTML = lijst.slice(0, 80).map((w) => {
+    const u = veilig(w.url), vers = Date.now() - new Date(w.eerstGezien).getTime() < 6 * 3600e3;
+    return `<li class="woning"><div class="prijs num">${esc(euro(w.huur))}<small>per maand</small></div><div class="tekst"><h3>${esc(w.titel)}${vers ? '<span class="nieuw">nieuw</span>' : ""}</h3><div class="meta">${esc(feiten(w))}</div><div class="meta">via ${esc(w.bron)} · ${esc(geleden(w.eerstGezien))}</div></div>${u ? `<a class="btn klein" href="${esc(u)}" target="_blank" rel="noopener">Bekijk</a>` : `<span class="btn klein rand" aria-disabled="true">Voorbeeld</span>`}</li>`;
+  }).join("");
+}
+async function laadAccount() {
+  if (!TOKEN) { $("#z-account").hidden = true; $("#z-geen").hidden = false; return; }
+  if (ACC) return tekenAccount();
+  try {
+    const r = await api("mij", { t: TOKEN });
+    if (!r.ok) { TOKEN = null; bewaard.set("vooraan-token", null); $("#z-bericht").textContent = "Deze link werkt niet meer. Vraag hieronder een nieuwe aan."; return laadAccount(); }
+    ACC = r.account; tekenAccount();
+  } catch { $("#z-bericht").textContent = "Je profiel laden lukte niet. Controleer je verbinding en ververs de pagina."; }
+}
+$("#z-zoek").addEventListener("input", tekenLijst);
+$("#z-sorteer").addEventListener("change", tekenLijst);
+$("#z-wijzig").addEventListener("click", () => {
+  const f = $("#f-profiel"); f.hidden = !f.hidden;
+  if (!f.hidden) { vulSteden($("#p-stad"), ACC.stad); $("#p-type").value = ACC.type || "Alles"; $("#p-huur").value = ACC.maxHuur || 4000; $("#p-huur-uit").textContent = huurTekst($("#p-huur")); const k = Number(ACC.minKamers) || 0; $("#p-kamers").value = String(k >= 4 ? 4 : k >= 2 ? k : 0); }
+});
+$("#p-annuleer").addEventListener("click", () => { $("#f-profiel").hidden = true; });
+async function wijzig(actie, d, klaar) {
+  $("#z-bericht").textContent = "";
+  try { const r = await api(actie, { t: TOKEN, ...d }); if (!r.ok) throw new Error(r.fout || "Dat lukte niet."); klaar(r); }
+  catch (err) { $("#z-bericht").textContent = err.message === "Failed to fetch" ? "Geen verbinding. Probeer het zo nog eens." : err.message; }
+}
+$("#f-profiel").addEventListener("submit", (e) => {
+  e.preventDefault();
+  wijzig("bewaar", { stad: $("#p-stad").value, type: $("#p-type").value, maxHuur: huurWaarde($("#p-huur")), minKamers: Number($("#p-kamers").value) }, (r) => { ACC = r.account; $("#f-profiel").hidden = true; tekenAccount(); $("#z-bericht").textContent = "Je zoekprofiel is bijgewerkt."; });
+});
+$("#z-pauze").addEventListener("click", () => wijzig("pauze", { aan: ACC.status !== "gepauzeerd" }, (r) => { ACC = r.account; tekenAccount(); $("#z-bericht").textContent = ACC.status === "gepauzeerd" ? "Meldingen staan op pauze. Je krijgt geen mails tot je ze hervat." : "Meldingen staan weer aan."; }));
+const zeker = (aan) => { $("#z-zeker").hidden = !aan; $("#z-zeker").style.display = aan ? "inline-flex" : "none"; $("#z-weg").hidden = aan; };
+$("#z-weg").addEventListener("click", () => zeker(true));
+$("#z-weg-nee").addEventListener("click", () => zeker(false));
+$("#z-weg-ja").addEventListener("click", () => wijzig("verwijder", {}, () => { TOKEN = null; ACC = null; bewaard.set("vooraan-token", null); zeker(false); location.hash = "#home"; }));
+$("#f-link").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("#l-email").value.trim(), fout = $("#l-fout");
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { fout.textContent = "Vul een geldig e-mailadres in."; return; }
+  fout.textContent = ""; $("#l-knop").disabled = true;
+  try { await api("link", { email }); $("#z-bericht").textContent = CFG.api ? "Als dit adres bij ons bekend is, staat je link binnen een minuut in je mail." : "Voorbeeldmodus: er wordt geen mail verstuurd."; e.target.reset(); }
+  catch { fout.textContent = "Geen verbinding. Probeer het zo nog eens."; }
+  finally { $("#l-knop").disabled = false; }
+});
+
+/* ---------- navigatie ---------- */
+function toon(naam, bericht) {
+  const views = ["home", "zoeken", "privacy", "bot"];
+  const view = naam === "aanmelden" ? "home" : views.includes(naam) ? naam : "home";
+  for (const v of views) $("#v-" + v).classList.toggle("aan", v === view);
+  if (view === "zoeken") { $("#z-bericht").textContent = bericht || WACHT || ""; WACHT = ""; laadAccount(); }
+  if (naam === "aanmelden") $("#aanmelden").scrollIntoView(); else window.scrollTo(0, 0);
+}
+addEventListener("hashchange", () => toon(location.hash.slice(1)));
+
+(async function start() {
+  // Links uit de mail: #t=<token> opent je zoektocht, #bevestig=<token> bevestigt je aanmelding.
+  const m = location.hash.match(/^#(t|bevestig)=([0-9a-f]{64})$/);
+  let bericht = "";
+  if (m) { TOKEN = m[2]; history.replaceState(null, "", location.pathname + "#zoeken"); }
+  await laadData();
+  tekenHome();
+  if (m && m[1] === "bevestig") {
+    try { const r = await api("bevestig", { t: TOKEN }); if (r.ok) { ACC = r.account; bericht = "Je aanmelding is bevestigd. Vanaf nu zoeken we elk uur voor je."; } else { TOKEN = null; bericht = r.fout || "Bevestigen lukte niet."; } }
+    catch { bericht = "Bevestigen lukte niet. Controleer je verbinding en open de link opnieuw."; }
+  }
+  if (m && TOKEN) bewaard.set("vooraan-token", TOKEN);
+  toon(location.hash.slice(1) || "home", bericht);
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
