@@ -10,10 +10,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
 /* Ontwerp: licht en zacht, met ronde organische vormen. Dennengroen draagt het merk, koraal is de actie, zonnegeel markeert wat nieuw is. */
-:root{--bg:#f1f6f2;--surface:#fff;--ink:#12302b;--muted:#566d66;--line:#d7e5dc;--soft:#e0eee5;--brand:#14584c;--brand-2:#0e3d35;--brand-text:#14584c;--on-brand:#fff;--on-brand-muted:#b8d8cd;--accent:#ff7a59;--on-accent:#33140a;--sun:#ffd24a;--on-sun:#2b2300;--good:#17805b;--bad:#b3261e;--shadow:0 24px 60px -32px rgba(18,48,43,.4);
+:root{--bg:#f1f6f2;--surface:#fff;--ink:#12302b;--muted:#566d66;--line:#d7e5dc;--soft:#e0eee5;--brand:#14584c;--brand-2:#0e3d35;--brand-text:#14584c;--on-brand:#fff;--on-brand-muted:#b8d8cd;--accent:#ff7a59;--on-accent:#33140a;--sun:#ffd24a;--on-sun:#2b2300;--good:#17805b;--bad:#b3261e;--shadow:0 24px 60px -32px rgba(18,48,43,.4);--h1:#cfe3d6;--h2:#b9d6c5;--h3:#dbeadf;--h4:#a6cbb6;
 --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;--r:24px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1917;--surface:#12231f;--ink:#e6f1ec;--muted:#9cb4ac;--line:#21382f;--soft:#173029;--brand:#1f7566;--brand-2:#0a2420;--brand-text:#7fd6c2;--accent:#ff8a6b;--good:#4cc79a;--bad:#ff8a80;--shadow:0 24px 60px -32px rgba(0,0,0,.7)}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1917;--surface:#12231f;--ink:#e6f1ec;--muted:#9cb4ac;--line:#21382f;--soft:#173029;--brand:#1f7566;--brand-2:#0a2420;--brand-text:#7fd6c2;--accent:#ff8a6b;--good:#4cc79a;--bad:#ff8a80;--shadow:0 24px 60px -32px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1917;--surface:#12231f;--ink:#e6f1ec;--muted:#9cb4ac;--line:#21382f;--soft:#173029;--brand:#1f7566;--brand-2:#0a2420;--brand-text:#7fd6c2;--accent:#ff8a6b;--good:#4cc79a;--bad:#ff8a80;--shadow:0 24px 60px -32px rgba(0,0,0,.7);--h1:#1a342d;--h2:#21413a;--h3:#16302a;--h4:#28503f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1917;--surface:#12231f;--ink:#e6f1ec;--muted:#9cb4ac;--line:#21382f;--soft:#173029;--brand:#1f7566;--brand-2:#0a2420;--brand-text:#7fd6c2;--accent:#ff8a6b;--good:#4cc79a;--bad:#ff8a80;--shadow:0 24px 60px -32px rgba(0,0,0,.7);--h1:#1a342d;--h2:#21413a;--h3:#16302a;--h4:#28503f}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
@@ -46,9 +46,14 @@ a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 <section class="view aan" id="v-home">
 
 <style>
-.hero{position:relative;overflow:hidden;background:var(--bg);padding:28px 0 96px}
+.hero{position:relative;overflow:hidden;background:var(--bg);padding:28px 0 236px}
 .hero::before{content:"";position:absolute;right:-9%;top:-22%;width:min(60vw,760px);aspect-ratio:1;background:var(--soft);border-radius:58% 42% 47% 53%/45% 55% 45% 55%}
-.hero::after{content:"";position:absolute;left:-110px;bottom:-60px;width:300px;height:300px;background:var(--sun);opacity:.32;border-radius:44% 56% 61% 39%/52% 41% 59% 48%}
+.skyline{position:absolute;left:0;right:0;bottom:30px;height:150px;z-index:0}.skyline svg{display:block}
+.huis .ramen rect{fill:var(--surface);opacity:.8;transition:fill .7s,opacity .7s}.huis .deur{fill:var(--brand);opacity:.28}
+.huis.aan .ramen rect{fill:var(--sun);opacity:1}
+.vlag{position:absolute;transform:translateX(-50%);background:var(--accent);color:var(--on-accent);font:700 12px var(--body);padding:5px 11px;border-radius:999px 999px 999px 4px;white-space:nowrap;opacity:0;translate:0 8px;transition:opacity .5s,translate .5s}.vlag.aan{opacity:1;translate:0 0}
+.ticker li{animation:binnen .5s both}.ticker li:nth-child(2){animation-delay:.08s}.ticker li:nth-child(3){animation-delay:.16s}.ticker li:nth-child(4){animation-delay:.24s}.ticker li:nth-child(5){animation-delay:.32s}
+@keyframes binnen{from{opacity:0;transform:translateY(10px)}}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
 .fase{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;color:var(--brand-text)}
 .fase i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
@@ -66,8 +71,8 @@ a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 a.melding:hover{background:var(--soft)}
 .melding strong{font-weight:700;overflow-wrap:anywhere}.melding .prijs{font:700 17px var(--display);white-space:nowrap}
 .melding small{color:var(--muted);font-size:13px}.melding small.t{text-align:right}
-.golf{position:absolute;left:0;bottom:-1px;width:100%;height:56px;color:var(--surface);z-index:1}
-@media (max-width:860px){.hero{padding:16px 0 72px}.hero .wrap{grid-template-columns:1fr;gap:30px}.hero::before{width:120vw;right:-40%;top:auto;bottom:4%}}
+.golf{position:absolute;left:0;bottom:-1px;width:100%;height:56px;color:var(--surface);z-index:2}
+@media (max-width:860px){.hero{padding:16px 0 170px}.skyline{height:100px}.hero .wrap{grid-template-columns:1fr;gap:30px}.hero::before{width:120vw;right:-40%;top:auto;bottom:4%}}
 </style>
 <div class="hero"><div class="wrap">
   <div>
@@ -85,18 +90,38 @@ a.melding:hover{background:var(--soft)}
     <h2><span>Net binnen</span><span id="t-label"></span></h2>
     <ol id="ticker"></ol>
   </div>
-</div><svg class="golf" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26c220 34 460-30 720-8s500 36 720 2v36H0z" fill="currentColor"/></svg></div>
+</div><div class="skyline" id="skyline" aria-hidden="true"></div><svg class="golf" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26c220 34 460-30 720-8s500 36 720 2v36H0z" fill="currentColor"/></svg></div>
 
 <style>
 .blok{padding:56px 0}.blok h2{font-size:clamp(26px,3.6vw,36px);font-weight:700;margin-bottom:8px}.blok>.wrap>p.sub{color:var(--muted);max-width:44em;margin:0 0 28px}
 .stappen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;list-style:none;margin:0;padding:0}
 .blok.wit{background:var(--surface)}
-.stappen li{counter-increment:s;background:var(--bg);border-radius:28px 28px 28px 10px;padding:26px}
+.stappen li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:28px 28px 28px 10px;padding:26px}
+.stadkeuze{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.stadkeuze button{font:600 15px var(--body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.stadkeuze button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}.stadkeuze button small{opacity:.7;font-weight:500;margin-left:6px}
+.kaarten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kaart-w{display:flex;flex-direction:column;gap:10px;height:100%;background:var(--bg);border-radius:26px 26px 26px 10px;padding:20px;text-decoration:none;color:inherit;min-width:0;transition:background .2s,transform .2s}
+a.kaart-w:hover{background:var(--soft);transform:translateY(-3px)}
+.kaart-w .bron{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.kaart-w .bron span:last-child{margin-left:auto;white-space:nowrap}
+.avatar{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:46% 54% 50% 50%/56% 44% 56% 44%;background:var(--sun);color:var(--on-sun);font:700 13px var(--display)}
+.kaart-w h3{font:700 18px var(--body);letter-spacing:0;line-height:1.3;overflow-wrap:anywhere}.kaart-w .meta{color:var(--muted);font-size:14px}
+.kaart-w .onder{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:6px}
+.kaart-w .prijs{font:700 22px var(--display)}.kaart-w .prijs small{font:500 12px var(--body);color:var(--muted)}.kaart-w .ga{font-weight:700;font-size:14px;color:var(--brand-text)}
+.o-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;background:var(--soft);border-radius:28px;padding:18px 22px;font-weight:600}
+@media (max-width:860px){.kaarten{grid-template-columns:1fr 1fr}}@media (max-width:560px){.kaarten{grid-template-columns:1fr}}
 .stappen li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:46% 54% 50% 50%/56% 44% 56% 44%;background:var(--sun);color:var(--on-sun);font:700 19px var(--display);margin-bottom:16px}
 .stappen h3{font-size:19px;margin-bottom:6px}.stappen p{margin:0;color:var(--muted)}
 @media (max-width:760px){.stappen{grid-template-columns:1fr}.blok{padding:40px 0}}
 </style>
-<div class="blok wit"><div class="wrap">
+<div class="blok wit" id="ontdek"><div class="wrap">
+  <h2>Kijk wat er nu te huur staat</h2>
+  <p class="sub">Kies een stad en zie wat de scraper het laatst vond. Met een zoekprofiel krijg je dit voortaan vanzelf in je mail.</p>
+  <div class="stadkeuze" id="o-steden" role="group" aria-label="Kies een stad"></div>
+  <ul class="kaarten" id="o-lijst"></ul>
+  <div class="o-cta"><span id="o-tel"></span><a class="btn geel" href="#aanmelden" id="o-knop">Krijg meldingen</a></div>
+</div></div>
+<div class="blok"><div class="wrap">
   <h2>Zo werkt het</h2>
   <p class="sub">Geen app, geen wachtwoord. Je krijgt één persoonlijke link per mail.</p>
   <ol class="stappen">
@@ -193,6 +218,8 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .nieuw{display:inline-block;background:var(--sun);color:var(--on-sun);font:700 11px var(--body);border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:2px;text-transform:uppercase;letter-spacing:.04em}
 .leeg{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--muted)}
 .melding-balk{background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600}.melding-balk:empty{display:none}
+.tegels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.tegel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px;min-width:0}.tegel b{display:block;font:700 26px var(--display)}.tegel span{color:var(--muted);font-size:14px}
+@media (max-width:520px){.tegels{grid-template-columns:1fr 1fr}.tegel:last-child{grid-column:1/-1}}
 .beheer{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 .smal{max-width:560px}
 @media (max-width:640px){.woning{grid-template-columns:1fr auto;padding:14px}.woning .tekst{grid-column:1/-1;grid-row:2}.woning .btn{grid-row:1;grid-column:2}}
@@ -226,6 +253,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
       <p class="fout" id="p-fout" role="alert"></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="p-knop">Bewaar</button><button class="btn rand" type="button" id="p-annuleer">Annuleer</button></div>
     </form>
+    <div class="tegels" id="z-tegels"></div>
     <div class="balk">
       <input id="z-zoek" type="search" placeholder="Zoek op straat, wijk of makelaar" aria-label="Zoek in je woningen">
       <select id="z-sorteer" aria-label="Sorteer"><option value="nieuw">Nieuwste eerst</option><option value="laag">Huur: laag naar hoog</option><option value="hoog">Huur: hoog naar laag</option></select>
@@ -370,8 +398,57 @@ function tekenHome() {
   if (DATA.gescand) $("#bron-uitleg").textContent = `We scannen elk uur ${DATA.gescand} sites van makelaars en verhuurders. Op dit moment leveren ${leveren.length} daarvan woningen op; de rest heeft nu geen aanbod of laat zich niet uitlezen.`;
   else if (VOORBEELD) $("#bron-uitleg").textContent = "Voorbeelddata: zo ziet de lijst eruit zodra de scraper gekoppeld is.";
   vulSteden($("#a-stad"), $("#a-stad").value);
+  tekenOntdek();
+  tekenSkyline();
   for (const el of document.querySelectorAll(".contact")) el.textContent = CFG.contact;
 }
+
+let OSTAD = "Alle steden";
+function tekenOntdek() {
+  const top = steden().slice(0, 7);
+  $("#o-steden").innerHTML = [["Alle steden", DATA.woningen.length], ...top].map(([st, n]) => `<button type="button" data-stad="${esc(st)}" aria-pressed="${st === OSTAD}">${esc(st)}<small class="num">${n}</small></button>`).join("");
+  const lijst = DATA.woningen.filter((w) => OSTAD === "Alle steden" || w.stad === OSTAD);
+  $("#o-lijst").innerHTML = lijst.slice(0, 6).map((w) => {
+    const u = veilig(w.url), tag = u ? `a href="${esc(u)}" target="_blank" rel="noopener"` : "div";
+    return `<li><${tag} class="kaart-w"><div class="bron"><span class="avatar">${esc((w.bron || "?").replace(/[^\p{L}\d]/gu, "").charAt(0).toUpperCase())}</span><span>${esc(w.bron)}</span><span>${esc(geleden(w.eerstGezien))}</span></div><h3>${esc(w.titel)}</h3><div class="meta">${esc(feiten(w))}</div><div class="onder"><span class="prijs num">${esc(euro(w.huur))}<small> /mnd</small></span>${u ? '<span class="ga">Bekijk</span>' : ""}</div></${u ? "a" : "div"}></li>`;
+  }).join("") || `<li class="leeg" style="grid-column:1/-1">Hier staat nu niets. Kies een andere stad.</li>`;
+  const waar = OSTAD === "Alle steden" ? "in heel Nederland" : "in " + OSTAD;
+  $("#o-tel").textContent = `${lijst.length.toLocaleString("nl-NL")} ${lijst.length === 1 ? "woning" : "woningen"} ${waar}` + (VOORBEELD ? " (voorbeelddata)" : "");
+  $("#o-knop").textContent = OSTAD === "Alle steden" ? "Krijg meldingen" : "Krijg meldingen voor " + OSTAD;
+}
+$("#o-steden").addEventListener("click", (e) => { const b = e.target.closest("button[data-stad]"); if (!b) return; OSTAD = b.dataset.stad; tekenOntdek(); });
+$("#o-knop").addEventListener("click", () => { vulSteden($("#a-stad"), OSTAD); });
+
+// Gevelrij onder de kop: een rij grachtenpanden, getekend uit een vast getallenrijtje zodat hij elke keer gelijk is.
+function tekenSkyline() {
+  const el = $("#skyline"), B = Math.max(el.clientWidth, 320), H = el.clientHeight || 150, k = H / 150;
+  let x = 0, i = 0, uit = "", zaad = 11;
+  const r = () => (zaad = (zaad * 16807) % 2147483647) / 2147483647;
+  const huizen = [];
+  while (x < B) {
+    const w = Math.round((46 + r() * 30) * k), h = Math.round((72 + r() * 60) * k), soort = Math.floor(r() * 3), y = H - h, s = w / 6;
+    let d = `M${x} ${y}h${w}v${h}h${-w}z`;
+    if (soort === 0) d += `M${x} ${y}l${w / 2} ${-18 * k}l${w / 2} ${18 * k}z`;
+    else if (soort === 1) d += `M${x} ${y}v${-7 * k}h${s}v${-7 * k}h${s}v${-7 * k}h${2 * s}v${7 * k}h${s}v${7 * k}h${s}v${7 * k}z`;
+    else d += `M${x + w * 0.15} ${y}q${w * 0.35} ${-34 * k} ${w * 0.7} 0z`;
+    const kol = w > 58 * k ? 3 : 2, rijen = Math.max(1, Math.floor((h - 34 * k) / (26 * k))), rw = 9 * k, tussen = (w - kol * rw) / (kol + 1);
+    let ramen = "";
+    for (let a = 0; a < rijen; a++) for (let c = 0; c < kol; c++) ramen += `<rect x="${(x + tussen + c * (rw + tussen)).toFixed(1)}" y="${(y + 12 * k + a * 26 * k).toFixed(1)}" width="${rw.toFixed(1)}" height="${(15 * k).toFixed(1)}" rx="2"/>`;
+    huizen.push({ x, w, h });
+    uit += `<g class="huis"><path d="${d}" fill="var(--h${(i % 4) + 1})"/><g class="ramen">${ramen}</g><rect class="deur" x="${x + w / 2 - 6 * k}" y="${H - 22 * k}" width="${12 * k}" height="${22 * k}" rx="2"/></g>`;
+    x += w + 3; i++;
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${B} ${H}" width="${B}" height="${H}">${uit}</svg><span class="vlag" id="vlag">Net binnen</span>`;
+  // Eén huis krijgt licht: de woning die net binnenkwam.
+  const kies = huizen.findIndex((hz) => hz.x > B * (B < 700 ? 0.55 : 0.34));
+  const hz = huizen[kies] || huizen[0], vlag = $("#vlag");
+  vlag.style.left = Math.min(Math.max(hz.x + hz.w / 2, 110), B - 110) + "px"; vlag.style.bottom = hz.h + 24 * k + "px";
+  const nieuwste = DATA.woningen[0];
+  if (nieuwste) vlag.textContent = "Net binnen: " + (String(nieuwste.titel).length > 24 ? String(nieuwste.titel).slice(0, 23) + "…" : nieuwste.titel);
+  setTimeout(() => { el.querySelectorAll(".huis")[kies >= 0 ? kies : 0].classList.add("aan"); vlag.classList.add("aan"); }, 700);
+}
+let wachtSkyline;
+addEventListener("resize", () => { clearTimeout(wachtSkyline); wachtSkyline = setTimeout(tekenSkyline, 200); });
 
 $("#a-huur").addEventListener("input", (e) => { $("#a-huur-uit").textContent = huurTekst(e.target); });
 $("#p-huur").addEventListener("input", (e) => { $("#p-huur-uit").textContent = huurTekst(e.target); });
@@ -413,6 +490,8 @@ function tekenLijst() {
   if (sorteer === "laag") lijst.sort((a, b) => a.huur - b.huur);
   else if (sorteer === "hoog") lijst.sort((a, b) => b.huur - a.huur);
   else lijst.sort((a, b) => (a.eerstGezien < b.eerstGezien ? 1 : -1));
+  const dag = alle.filter((w) => Date.now() - new Date(w.eerstGezien).getTime() < 864e5).length;
+  $("#z-tegels").innerHTML = `<div class="tegel"><b class="num">${alle.length}</b><span>passen nu</span></div><div class="tegel"><b class="num">${dag}</b><span>nieuw in 24 uur</span></div><div class="tegel"><b class="num">${alle.length ? esc(euro(Math.min(...alle.map((w) => w.huur)))) : "–"}</b><span>laagste huur</span></div>`;
   $("#z-aantal").textContent = alle.length === 0 ? "" : q ? `${lijst.length} van ${alle.length} woningen` : `${alle.length} ${alle.length === 1 ? "woning past" : "woningen passen"} bij je profiel` + (VOORBEELD ? " (voorbeelddata)" : "");
   if (!lijst.length) { $("#z-lijst").innerHTML = `<li class="leeg">${alle.length ? "Geen woning met die zoekterm." : "Er staat nu niets online dat bij je profiel past. Zodra er iets bijkomt, krijg je een mail. Tip: een ruimer profiel geeft meer meldingen."}</li>`; return; }
   $("#z-lijst").innerHTML = lijst.slice(0, 80).map((w) => {
