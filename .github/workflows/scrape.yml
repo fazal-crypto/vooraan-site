@@ -1,0 +1,34 @@
+name: Vooraan scraper
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vooraan
+  cancel-in-progress: false
+env:
+  SITE_URL: "https://fazal-crypto.github.io/vooraan-site/"
+  API_URL: ""
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --omit=dev --no-audit --no-fund
+      - run: node scrape.mjs
+      - name: Bewaar de stand
+        run: |
+          git config user.name "vooraan-bot"
+          git config user.email "vooraan-bot@users.noreply.github.com"
+          git add data/staat.json data/woningen.json
+          git diff --cached --quiet || git commit -m "Stand bijgewerkt"
+          git push
+      - name: Meldingen versturen
+        run: |
+          if [ -n "$API_URL" ]; then curl -fsS -L -m 120 "${API_URL}?actie=ronde&sha=$(git rev-parse HEAD)" || echo "meldingen niet bereikt"; fi
