@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 env:
   SITE_URL: "https://fazal-crypto.github.io/vooraan-site/"
-  API_URL: ""
+  API_URL: "https://script.google.com/macros/s/AKfycbzW_pye-CJ7fm-sV0hN7WM7Cov12S0U9zdBakhmmFF8azSZtcGjK0FahUB4ivFx2IXV/exec"
 jobs:
   scrape:
     runs-on: ubuntu-latest
