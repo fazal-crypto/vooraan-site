@@ -9,17 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-/* Ontwerp: diepgroene merkband met de nieuwste woningen als meldingen, daaronder rustige witte vlakken. Eén geel accent voor wat nieuw is. */
-:root{--bg:#f3f6f4;--surface:#fff;--ink:#0e2a29;--muted:#58706c;--line:#dce6e2;--soft:#e7efec;--brand:#0f4c4a;--brand-2:#0a3836;--on-brand:#fff;--on-brand-muted:#b9d6d1;--accent:#ffd23f;--on-accent:#2b2300;--good:#17805b;--bad:#b3261e;
---display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;--r:16px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1514;--surface:#10201e;--ink:#e8f1ee;--muted:#9bb2ad;--line:#1e3431;--soft:#162a27;--brand:#136560;--brand-2:#0c2f2d;--good:#4cc79a;--bad:#ff8a80}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1514;--surface:#10201e;--ink:#e8f1ee;--muted:#9bb2ad;--line:#1e3431;--soft:#162a27;--brand:#136560;--brand-2:#0c2f2d;--good:#4cc79a;--bad:#ff8a80}
+/* Ontwerp: licht en zacht, met ronde organische vormen. Dennengroen draagt het merk, koraal is de actie, zonnegeel markeert wat nieuw is. */
+:root{--bg:#f1f6f2;--surface:#fff;--ink:#12302b;--muted:#566d66;--line:#d7e5dc;--soft:#e0eee5;--brand:#14584c;--brand-2:#0e3d35;--brand-text:#14584c;--on-brand:#fff;--on-brand-muted:#b8d8cd;--accent:#ff7a59;--on-accent:#33140a;--sun:#ffd24a;--on-sun:#2b2300;--good:#17805b;--bad:#b3261e;--shadow:0 24px 60px -32px rgba(18,48,43,.4);
+--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;--r:24px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1917;--surface:#12231f;--ink:#e6f1ec;--muted:#9cb4ac;--line:#21382f;--soft:#173029;--brand:#1f7566;--brand-2:#0a2420;--brand-text:#7fd6c2;--accent:#ff8a6b;--good:#4cc79a;--bad:#ff8a80;--shadow:0 24px 60px -32px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1917;--surface:#12231f;--ink:#e6f1ec;--muted:#9cb4ac;--line:#21382f;--soft:#173029;--brand:#1f7566;--brand-2:#0a2420;--brand-text:#7fd6c2;--accent:#ff8a6b;--good:#4cc79a;--bad:#ff8a80;--shadow:0 24px 60px -32px rgba(0,0,0,.7)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
 a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font:700 16px var(--body);cursor:pointer;text-decoration:none;background:var(--brand);color:var(--on-brand)}
-.btn.geel{background:var(--accent);color:var(--on-accent)}.btn.rand{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.klein{padding:9px 14px;font-size:14px;border-radius:10px}.btn[disabled]{opacity:.6;cursor:wait}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font:700 16px var(--body);cursor:pointer;text-decoration:none;background:var(--brand);color:var(--on-brand)}
+.btn.geel{background:var(--accent);color:var(--on-accent)}.btn.rand{background:transparent;color:var(--brand-text);box-shadow:inset 0 0 0 1.5px currentColor}.btn.klein{padding:9px 16px;font-size:14px}.btn[disabled]{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}.view{display:none}.view.aan{display:block}.num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -28,40 +28,46 @@ a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 <body>
 
 <style>
-.top{background:var(--brand-2);color:var(--on-brand)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
-.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:800 22px var(--display);letter-spacing:-.02em}
-.logo b{background:var(--accent);color:var(--on-accent);font:800 13px var(--body);border-radius:7px;padding:4px 7px}
-.top nav{display:flex;align-items:center;gap:6px}.top nav a.link{padding:9px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
-.top nav a.link:hover{background:rgba(255,255,255,.1)}
-@media (max-width:480px){.top nav a.link{padding:9px 8px;font-size:14px}.top .btn.klein{padding:9px 11px}}
+.top{background:var(--bg);color:var(--ink);position:relative;z-index:3}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px}
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:800 23px var(--display);letter-spacing:-.02em;color:var(--brand-text)}
+.logo b{background:var(--sun);color:var(--on-sun);font:800 13px var(--body);border-radius:11px 11px 11px 3px;padding:5px 8px}
+.top nav{display:flex;align-items:center;gap:6px}.top nav a.link{padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.top nav a.link:hover{background:var(--soft)}
+.top nav a{white-space:nowrap}.smal-t{display:none}
+@media (max-width:480px){.top nav a.link{padding:9px 8px;font-size:14px}.top .btn.klein{padding:9px 14px}.breed{display:none}.smal-t{display:inline}.logo{font-size:21px}}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#home"><b>01</b>vooraan</a>
-  <nav><a class="link" href="#zoeken">Mijn zoektocht</a><a class="btn geel klein" href="#aanmelden">Gratis aanmelden</a></nav>
+  <nav><a class="link" href="#zoeken">Mijn zoektocht</a><a class="btn geel klein" href="#aanmelden"><span class="breed">Gratis aanmelden</span><span class="smal-t">Aanmelden</span></a></nav>
 </div></header>
 
 <main>
 <section class="view aan" id="v-home">
 
 <style>
-.hero{background:linear-gradient(180deg,var(--brand-2),var(--brand));color:var(--on-brand);padding:44px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.fase{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--on-brand-muted)}
+.hero{position:relative;overflow:hidden;background:var(--bg);padding:28px 0 96px}
+.hero::before{content:"";position:absolute;right:-9%;top:-22%;width:min(60vw,760px);aspect-ratio:1;background:var(--soft);border-radius:58% 42% 47% 53%/45% 55% 45% 55%}
+.hero::after{content:"";position:absolute;left:-110px;bottom:-60px;width:300px;height:300px;background:var(--sun);opacity:.32;border-radius:44% 56% 61% 39%/52% 41% 59% 48%}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.fase{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;color:var(--brand-text)}
 .fase i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;margin:14px 0 16px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p.lead{font-size:19px;color:var(--on-brand-muted);max-width:34em;margin:0 0 26px}
+.hero h1{font-size:clamp(40px,6.2vw,68px);font-weight:800;margin:18px 0 18px}
+.hero h1 em{font-style:normal;color:var(--brand-text);padding-bottom:.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8c18-8 30 6 48 0s30-6 48 0 14 2 20 0' fill='none' stroke='%23ff7a59' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% .26em no-repeat}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 28px}
 .hero .acties{display:flex;flex-wrap:wrap;gap:12px}
-.cijfers{display:flex;flex-wrap:wrap;gap:10px 28px;margin:30px 0 0;padding:0;list-style:none;font-size:14px;color:var(--on-brand-muted)}
-.cijfers b{display:block;font:700 26px var(--display);color:var(--on-brand)}
-.ticker{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px}
-.ticker h2{font:600 14px var(--body);color:var(--on-brand-muted);display:flex;justify-content:space-between;gap:8px;margin:2px 4px 12px;letter-spacing:0}
+.cijfers{display:flex;flex-wrap:wrap;gap:10px 30px;margin:34px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.cijfers b{display:block;font:700 28px var(--display);color:var(--ink)}
+.ticker{background:var(--surface);border:1px solid var(--line);border-radius:34px 34px 34px 12px;padding:18px;box-shadow:var(--shadow)}
+.ticker h2{font:600 14px var(--body);color:var(--muted);display:flex;justify-content:space-between;gap:8px;margin:2px 6px 12px;letter-spacing:0}
+#t-label{display:inline-flex;align-items:center;gap:6px;color:var(--good)}#t-label::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .ticker ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.melding{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px;text-decoration:none}
+.melding{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:var(--bg);color:var(--ink);border-radius:20px;padding:13px 16px;text-decoration:none}
+a.melding:hover{background:var(--soft)}
 .melding strong{font-weight:700;overflow-wrap:anywhere}.melding .prijs{font:700 17px var(--display);white-space:nowrap}
 .melding small{color:var(--muted);font-size:13px}.melding small.t{text-align:right}
-@media (max-width:860px){.hero{padding:30px 0 36px}.hero .wrap{grid-template-columns:1fr;gap:28px}}
+.golf{position:absolute;left:0;bottom:-1px;width:100%;height:56px;color:var(--surface);z-index:1}
+@media (max-width:860px){.hero{padding:16px 0 72px}.hero .wrap{grid-template-columns:1fr;gap:30px}.hero::before{width:120vw;right:-40%;top:auto;bottom:4%}}
 </style>
 <div class="hero"><div class="wrap">
   <div>
@@ -79,17 +85,18 @@ a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
     <h2><span>Net binnen</span><span id="t-label"></span></h2>
     <ol id="ticker"></ol>
   </div>
-</div></div>
+</div><svg class="golf" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26c220 34 460-30 720-8s500 36 720 2v36H0z" fill="currentColor"/></svg></div>
 
 <style>
 .blok{padding:56px 0}.blok h2{font-size:clamp(26px,3.6vw,36px);font-weight:700;margin-bottom:8px}.blok>.wrap>p.sub{color:var(--muted);max-width:44em;margin:0 0 28px}
 .stappen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;list-style:none;margin:0;padding:0}
-.stappen li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.stappen li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--brand);font:700 17px var(--display);margin-bottom:14px}
+.blok.wit{background:var(--surface)}
+.stappen li{counter-increment:s;background:var(--bg);border-radius:28px 28px 28px 10px;padding:26px}
+.stappen li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:46% 54% 50% 50%/56% 44% 56% 44%;background:var(--sun);color:var(--on-sun);font:700 19px var(--display);margin-bottom:16px}
 .stappen h3{font-size:19px;margin-bottom:6px}.stappen p{margin:0;color:var(--muted)}
 @media (max-width:760px){.stappen{grid-template-columns:1fr}.blok{padding:40px 0}}
 </style>
-<div class="blok"><div class="wrap">
+<div class="blok wit"><div class="wrap">
   <h2>Zo werkt het</h2>
   <p class="sub">Geen app, geen wachtwoord. Je krijgt één persoonlijke link per mail.</p>
   <ol class="stappen">
@@ -100,15 +107,15 @@ a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 </div></div>
 
 <style>
-.aanmeld{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.aanmeld{background:var(--bg);position:relative}
 .aanmeld .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
 .punten{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;color:var(--muted)}
 .punten li{padding-left:26px;position:relative}.punten li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--good);border-bottom:2.5px solid var(--good);transform:rotate(-45deg)}
-form.kaart,.paneel{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:16px}
+form.kaart,.paneel{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:28px;display:grid;gap:16px;box-shadow:var(--shadow)}
 .rij{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label.veld,fieldset.veld{display:grid;gap:6px;font-weight:600;font-size:14px;border:0;padding:0;margin:0;min-width:0}
 fieldset.veld legend{padding:0;margin-bottom:6px}
-input[type=text],input[type=email],input[type=search],select{width:100%;font:500 16px var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px}
+input[type=text],input[type=email],input[type=search],select{width:100%;font:500 16px var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 input:focus,select:focus{border-color:var(--brand);outline:0;box-shadow:0 0 0 3px var(--soft)}
 input[type=range]{width:100%;accent-color:var(--brand)}
 .keuze{display:flex;flex-wrap:wrap;gap:8px}.keuze label{cursor:pointer}
@@ -154,7 +161,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .bronnen{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
 .bronnen li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px}.bronnen li b{color:var(--muted);font-weight:500;margin-left:6px}
 .vragen{display:grid;gap:10px;max-width:800px}
-.vragen details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.vragen details{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:0 20px}
 .vragen summary{cursor:pointer;font-weight:700;padding:15px 0;list-style-position:outside}.vragen p{margin:0 0 16px;color:var(--muted)}
 </style>
 <div class="blok"><div class="wrap">
@@ -183,7 +190,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .woning{display:grid;grid-template-columns:118px 1fr auto;gap:6px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 .woning .prijs{font:700 22px var(--display)}.woning .prijs small{display:block;font:500 12px var(--body);color:var(--muted)}
 .woning h3{font:700 17px var(--body);letter-spacing:0;line-height:1.3;overflow-wrap:anywhere}.woning .meta{color:var(--muted);font-size:14px;margin-top:3px}
-.nieuw{display:inline-block;background:var(--accent);color:var(--on-accent);font:700 11px var(--body);border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:2px;text-transform:uppercase;letter-spacing:.04em}
+.nieuw{display:inline-block;background:var(--sun);color:var(--on-sun);font:700 11px var(--body);border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:2px;text-transform:uppercase;letter-spacing:.04em}
 .leeg{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--muted)}
 .melding-balk{background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600}.melding-balk:empty{display:none}
 .beheer{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
@@ -228,7 +235,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
     <div class="beheer">
       <button class="btn rand klein" type="button" id="z-pauze">Pauzeer meldingen</button>
       <button class="btn rand klein" type="button" id="z-weg">Verwijder mijn account</button>
-      <span id="z-zeker" hidden style="display:none;gap:10px;align-items:center;flex-wrap:wrap">Zeker weten? Je profiel en e-mailadres worden gewist. <button class="btn klein" type="button" id="z-weg-ja" style="background:var(--bad)">Ja, verwijder</button><button class="btn rand klein" type="button" id="z-weg-nee">Nee</button></span>
+      <span id="z-zeker" hidden style="display:none;gap:10px;align-items:center;flex-wrap:wrap">Zeker weten? Je profiel en e-mailadres worden gewist. <button class="btn klein" type="button" id="z-weg-ja" style="background:var(--bad);color:#fff">Ja, verwijder</button><button class="btn rand klein" type="button" id="z-weg-nee">Nee</button></span>
     </div>
   </div>
 </div></section>
