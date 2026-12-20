@@ -270,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 
 <script>
 // Instellingen. Zonder api draait de pagina in voorbeeldmodus: er wordt dan niets verstuurd of bewaard.
-const CFG = { api: "", data: "data/woningen.json", contact: "info@qabrixsolutions.nl" };
+const CFG = { api: "https://script.google.com/macros/s/AKfycbzW_pye-CJ7fm-sV0hN7WM7Cov12S0U9zdBakhmmFF8azSZtcGjK0FahUB4ivFx2IXV/exec", data: "data/woningen.json", contact: "info@qabrixsolutions.nl" };
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
